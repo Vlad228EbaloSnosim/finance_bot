@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Finance App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body {
+    font-family: system-ui;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+}
+.card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border: none;
+}
+button {
+    background: #22c55e;
+    color: black;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h2>💰 Финансы</h2>
+
+<div class="card">
+    <select id="type">
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+    </select>
+
+    <input id="title" placeholder="Название">
+    <input id="amount" type="number" placeholder="Сумма">
+    <input id="datetime" type="datetime-local">
+
+    <button onclick="send()">💾 Сохранить</button>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+function send() {
+    const dt = new Date(document.getElementById("datetime").value).getTime() / 1000;
+
+    tg.sendData(JSON.stringify({
+        type: type.value,
+        title: title.value,
+        amount: Number(amount.value),
+        notify_at: Math.floor(dt)
+    }));
+}
+</script>
+
+</body>
+</html>
